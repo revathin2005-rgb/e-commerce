@@ -144,7 +144,13 @@ function Home() {
               className="product-card"
               key={product.id}
             >
-              <img src={product.image} alt={product.title} />
+              <img
+  src={product.image}
+  alt={product.title}
+  onError={(event) => {
+    event.target.alt = 'Product image unavailable'
+  }}
+/>
               <h3>{product.title}</h3>
               <p className="price">${product.price}</p>
               <p>⭐ {product.rating.rate} / 5</p>
