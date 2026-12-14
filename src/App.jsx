@@ -30,9 +30,13 @@ function Home() {
         return response.json()
       })
       .then((data) => {
-        setProducts(data)
-        setLoading(false)
-      })
+  if (!Array.isArray(data)) {
+    throw new Error('Invalid product data received')
+  }
+
+  setProducts(data)
+  setLoading(false)
+})
       .catch((error) => {
         setError(error.message)
         setLoading(false)
