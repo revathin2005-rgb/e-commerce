@@ -40,11 +40,19 @@ function Home() {
   }, [])
 
   useEffect(() => {
-    fetch('https://fakestoreapi.com/products/categories')
-      .then((response) => response.json())
-      .then((data) => setCategories(data))
-      .catch((error) => console.log(error))
-  }, [])
+  fetch('https://fakestoreapi.com/products/categories')
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Failed to fetch categories')
+      }
+      return response.json()
+    })
+    .then((data) => setCategories(data))
+    .catch((error) => {
+      console.error('Category loading failed:', error)
+      setCategories([])
+    })
+}, [])
 
   let filteredProducts = products.filter((product) => {
     const matchesSearch = product.title
