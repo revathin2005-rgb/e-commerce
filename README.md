@@ -23,6 +23,13 @@ https://e-commerce-mu-lac-57.vercel.app
 - Responsive design for desktop and mobile screens.
 - Includes loading and error states.
 - Includes Home, Product Details, Cart, and 404 routes.
+## Screenshots
+
+### Desktop View
+![Desktop Screenshot](screenshots/desktop.png)
+
+### Mobile View
+![Mobile Screenshot](screenshots/mobile.png)
 
 ## Technologies Used
 
