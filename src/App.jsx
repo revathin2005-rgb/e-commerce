@@ -147,6 +147,7 @@ function Home() {
               <img
   src={product.image}
   alt={product.title}
+  loading="lazy"
   onError={(event) => {
     event.target.alt = 'Product image unavailable'
   }}
